@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة النشاط المدرسي - حسب اللائحة الوزارية</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --gold-color: #ffd700;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            border: 2px solid var(--primary-color);
+        }
+        
+        /* الإطار الزخرفي */
+        .frame-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 3px solid var(--gold-color);
+            border-left: 3px solid var(--gold-color);
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 3px solid var(--gold-color);
+            border-right: 3px solid var(--gold-color);
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 3px solid var(--gold-color);
+            border-left: 3px solid var(--gold-color);
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 3px solid var(--gold-color);
+            border-right: 3px solid var(--gold-color);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .info-item {
+            margin: 8px 15px;
+            font-size: 16px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--light-color);
+            border-bottom: 2px solid var(--primary-color);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: all 0.5s;
+        }
+        
+        .tab:hover:before {
+            left: 100%;
+        }
+        
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        th, td {
+            padding: 14px 16px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e9f7fe;
+        }
+        
+        .editable {
+            cursor: pointer;
+            transition: background 0.3s;
+            border-radius: 4px;
+        }
+        
+        .editable:hover {
+            background: #ffeaa7 !important;
+        }
+        
+        .summary {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .summary h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-accent {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--dark-color), #1a2530);
+            color: white;
+            position: relative;
+            z-index: 2;
+            border-top: 2px solid var(--gold-color);
+        }
+        
+        .copyright-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .copyright h3 {
+            color: var(--gold-color);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .copyright p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .copyright-notice {
+            font-style: italic;
+            color: #ffb3b3;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 5px;
+            border-left: 3px solid #ff4d4d;
+        }
+        
+        @media print {
+            .actions, .tabs, .copyright {
+                display: none;
+            }
+            
+            .tab-content {
+                display: block !important;
+            }
+            
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            table {
+                font-size: 13px;
+            }
+            
+            th, td {
+                padding: 10px 5px;
+            }
+            
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+        }
+        
+        .program-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 2px;
+        }
+        
+        .program-1 {
+            background-color: #ffeaa7;
+            color: #d35400;
+        }
+        
+        .program-2 {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .program-3 {
+            background-color: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الإطار الزخرفي -->
+        <div class="frame-decoration">
+            <div class="corner corner-top-left"></div>
+            <div class="corner corner-top-right"></div>
+            <div class="corner corner-bottom-left"></div>
+            <div class="corner corner-bottom-right"></div>
+        </div>
+        
+        <header>
+            <h1>خطة النشاط المدرسي حسب اللائحة الوزارية</h1>
+            <div class="header-info">
+                <div class="info-item">عدد المعلمات: <span id="teachersCount" class="editable">14</span></div>
+                <div class="info-item">المرحلة الابتدائية: حصتين أسبوعياً</div>
+                <div class="info-item">المرحلة المتوسطة: حصة واحدة أسبوعياً</div>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="openTab('elementary')">المرحلة الابتدائية</div>
+            <div class="tab" onclick="openTab('intermediate')">المرحلة المتوسطة</div>
+            <div class="tab" onclick="openTab('summary')">ملخص الخطة</div>
+        </div>
+        
+        <div id="elementary" class="tab-content active">
+            <h2>المرحلة الابتدائية - حصتين أسبوعياً</h2>
+            
+            <h3>رابع ابتدائي (4 فصول) - 6 حصص أسبوعياً</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الفصل</th>
+                        <th>النشاط</th>
+                        <th>المعلمة المشرفة</th>
+                        <th>عدد الحصص</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4" class="editable">الأحد</td>
+                        <td class="editable">رابع أ</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">سماح</td>
+                        <td class="editable">2</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">رابع ب</td>
+                        <td class="editable">العلوم والتقنية (رواد الفضاء)</td>
+                        <td class="editable">ريا</td>
+                        <td class="editable">2</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">رابع ج</td>
+                        <td class="editable">الذكاء الاصطناعي</td>
+                        <td class="editable">ساره مطارد</td>
+                        <td class="editable">2</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">رابع د</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">سماح</td>
+                        <td class="editable">2</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>خامس ابتدائي (3 فصول) - 6 حصص أسبوعياً</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الفصل</th>
+                        <th>النشاط</th>
+                        <th>المعلمة المشرفة</th>
+                        <th>عدد الحصص</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3" class="editable">الاثنين</td>
+                        <td class="editable">خامس أ</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">ناديه</td>
+                        <td class="editable">2</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">خامس ب</td>
+                        <td class="editable">العلوم والتقنية (رواد الفضاء)</td>
+                        <td class="editable">رابيه</td>
+                        <td class="editable">2</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">خامس ج</td>
+                        <td class="editable">الذكاء الاصطناعي</td>
+                        <td class="editable">سمرا</td>
+                        <td class="editable">2</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>سادس ابتدائي (3 فصول) - 6 حصص أسبوعياً</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الفصل</th>
+                        <th>النشاط</th>
+                        <th>المعلمة المشرفة</th>
+                        <th>عدد الحصص</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3" class="editable">الثلاثاء</td>
+                        <td class="editable">سادس أ</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">فاطمه القحطاني</td>
+                        <td class="editable">2</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">سادس ب</td>
+                        <td class="editable">العلوم والتقنية (رواد الفضاء)</td>
+                        <td class="editable">سعاده</td>
+                        <td class="editable">2</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">سادس ج</td>
+                        <td class="editable">الذكاء الاصطناعي</td>
+                        <td class="editable">جواهر</td>
+                        <td class="editable">2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="intermediate" class="tab-content">
+            <h2>المرحلة المتوسطة - حصة واحدة أسبوعياً</h2>
+            
+            <h3>أول متوسط (4 فصول) - 4 حصص أسبوعياً</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الفصل</th>
+                        <th>النشاط</th>
+                        <th>المعلمة المشرفة</th>
+                        <th>عدد الحصص</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4" class="editable">الأحد</td>
+                        <td class="editable">أولى أ</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">بشرى</td>
+                        <td class="editable">1</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">أولى ب</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">بشرى</td>
+                        <td class="editable">1</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">أولى ج</td>
+                        <td class="editable">العلوم والتقنية (رواد الفضاء)</td>
+                        <td class="editable">لطيفه ال منصور</td>
+                        <td class="editable">1</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">أولى د</td>
+                        <td class="editable">العلوم والتقنية (رواد الفضاء)</td>
+                        <td class="editable">لطيفه ال منصور</td>
+                        <td class="editable">1</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>ثاني متوسط (3 فصول) - 3 حصص أسبوعياً</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الفصل</th>
+                        <th>النشاط</th>
+                        <th>المعلمة المشرفة</th>
+                        <th>عدد الحصص</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3" class="editable">الاثنين</td>
+                        <td class="editable">ثاني أ</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">منى</td>
+                        <td class="editable">1</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">ثاني ب</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">منى</td>
+                        <td class="editable">1</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">ثاني ج</td>
+                        <td class="editable">العلوم والتقنية (رواد الفضاء)</td>
+                        <td class="editable">لطيفه ال منصور</td>
+                        <td class="editable">1</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>ثالث متوسط (4 فصول) - 4 حصص أسبوعياً</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الفصل</th>
+                        <th>النشاط</th>
+                        <th>المعلمة المشرفة</th>
+                        <th>عدد الحصص</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4" class="editable">الثلاثاء</td>
+                        <td class="editable">ثالث أ</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">معيضه</td>
+                        <td class="editable">1</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">ثالث ب</td>
+                        <td class="editable">المواطنة والحياة (التطوع)</td>
+                        <td class="editable">معيضه</td>
+                        <td class="editable">1</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">ثالث ج</td>
+                        <td class="editable">العلوم والتقنية (رواد الفضاء)</td>
+                        <td class="editable">وضحى بالحارث</td>
+                        <td class="editable">1</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">ثالث د</td>
+                        <td class="editable">العلوم والتقنية (رواد الفضاء)</td>
+                        <td class="editable">وضحى بالحارث</td>
+                        <td class="editable">1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="summary" class="tab-content">
+            <h2>ملخص خطة النشاط المدرسي</h2>
+            
+            <div class="summary">
+                <h3>إحصائيات عامة</h3>
+                <div class="summary-item">
+                    <span>عدد المعلمات الإجمالي:</span>
+                    <span id="totalTeachers">14</span>
+                </div>
+                <div class="summary-item">
+                    <span>إجمالي حصص النشاط أسبوعياً:</span>
+                    <span id="totalHours">23</span>
+                </div>
+                <div class="summary-item">
+                    <span>حصص المرحلة الابتدائية:</span>
+                    <span>18 حصة</span>
+                </div>
+                <div class="summary-item">
+                    <span>حصص المرحلة المتوسطة:</span>
+                    <span>11 حصة</span>
+                </div>
+            </div>
+            
+            <div class="summary">
+                <h3>توزيع المعلمات على البرامج</h3>
+                <div class="summary-item">
+                    <span>برنامج المواطنة والحياة (التطوع):</span>
+                    <span>7 معلمات</span>
+                </div>
+                <div class="summary-item">
+                    <span>برنامج العلوم والتقنية (رواد الفضاء):</span>
+                    <span>5 معلمات</span>
+                </div>
+                <div class="summary-item">
+                    <span>برنامج الذكاء الاصطناعي:</span>
+                    <span>3 معلمات</span>
+                </div>
+            </div>
+            
+            <h3>الخطة الأسبوعية للمرحلة الابتدائية</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الصف</th>
+                        <th>عدد الفصول</th>
+                        <th>عدد الحصص</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="editable">الأحد</td>
+                        <td>رابع ابتدائي</td>
+                        <td>4 فصول</td>
+                        <td>8 حصص</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">الاثنين</td>
+                        <td>خامس ابتدائي</td>
+                        <td>3 فصول</td>
+                        <td>6 حصص</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">الثلاثاء</td>
+                        <td>سادس ابتدائي</td>
+                        <td>3 فصول</td>
+                        <td>6 حصص</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>الخطة الأسبوعية للمرحلة المتوسطة</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الصف</th>
+                        <th>عدد الفصول</th>
+                        <th>عدد الحصص</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="editable">الأحد</td>
+                        <td>أول متوسط</td>
+                        <td>4 فصول</td>
+                        <td>4 حصص</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">الاثنين</td>
+                        <td>ثاني متوسط</td>
+                        <td>3 فصول</td>
+                        <td>3 حصص</td>
+                    </tr>
+                    <tr>
+                        <td class="editable">الثلاثاء</td>
+                        <td>ثالث متوسط</td>
+                        <td>4 فصول</td>
+                        <td>4 حصص</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="actions">
+            <button class="btn-primary" onclick="makeEditable()">تمكين التعديل</button>
+            <button class="btn-secondary" onclick="saveData()">حفظ البيانات</button>
+            <button class="btn-accent" onclick="window.print()">طباعة الخطة</button>
+        </div>
+        
+        <div class="copyright">
+            <div class="copyright-inner">
+                <h3>حقوق الملكية</h3>
+                <p>هذه الخطة ليست نهائية وقابلة للتعديل والتبديل وتحت التطوير</p>
+                <p>فكرة وإعداد وتصميم: <strong>الأستاذ / ناصر مسعود آل مستنير</strong></p>
+                <p>جميع الحقوق محفوظة © 2023</p>
+                <div class="copyright-notice">
+                    <p>هذه الخطة مرنة وقابلة للتعديل حسب احتياجات المدرسة وتغييرات اللائحة الوزارية</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تبديل التبويبات
+        function openTab(tabName) {
+            const tabs = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            const tabButtons = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        
+        // تمكين وضع التعديل
+        function makeEditable() {
+            const editables = document.querySelectorAll('.editable');
+            editables.forEach(item => {
+                item.contentEditable = true;
+                item.style.background = '#ffeaa7';
+            });
+            
+            alert('تم تمكين وضع التعديل. انقر على أي عنصر لتعديله ثم انقر خارج العنصر لحفظ التغيير.');
+        }
+        
+        // حفظ البيانات (محاكاة - في تطبيق حقيقي سيتم حفظ في قاعدة البيانات)
+        function saveData() {
+            const editables = document.querySelectorAll('.editable');
+            editables.forEach(item => {
+                item.contentEditable = false;
+                item.style.background = '';
+            });
+            
+            alert('تم حفظ البيانات بنجاح!');
+        }
+        
+        // تحديث الإحصائيات عند التعديل
+        document.getElementById('teachersCount').addEventListener('blur', function() {
+            document.getElementById('totalTeachers').textContent = this.textContent;
+        });
+    </script>
+</body>
+</html>
